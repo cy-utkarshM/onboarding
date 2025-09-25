@@ -39,8 +39,12 @@ const listAllDevices = async () => {
 
   return devices;
 };
+import { Mutex } from 'async-mutex';
 
 const name = 'Updating Device Firmware';
+
+// Create a mutex to ensure only one update happens at a time
+const updateMutex = new Mutex();
 
 // MODIFIED: The function now accepts the specific device and returns the new app and connection
 export const updateFirmwareAndGetApp = async (params: {
@@ -48,6 +52,9 @@ export const updateFirmwareAndGetApp = async (params: {
   device: IDevice;
 }) => {
   const { app, device } = params;
+
+  // Acquire the lock, ensuring exclusive access to the update process
+  const release = await updateMutex.acquire();
   const spinner = await Spinner.create(name);
 
   try {
@@ -69,5 +76,8 @@ export const updateFirmwareAndGetApp = async (params: {
   } catch (error) {
     spinner.fail();
     throw error;
+  } finally {
+    // ALWAYS release the lock
+    release();
   }
 };

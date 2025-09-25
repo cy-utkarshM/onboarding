@@ -41,6 +41,7 @@
     "@cypherock/sdk-utils": "^0.0.19",
     "@inquirer/input": "^1.2.5",
     "@oclif/core": "^2.9.0",
+    "async-mutex": "^0.5.0",
     "blessed": "^0.1.81",
     "colors": "^1.4.0",
     "listr2": "^9.0.1",
